@@ -1,0 +1,54 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "Deterministic regression cases for the two fictional QualityLab appliance manuals.",
+  "cases": [
+    {
+      "id": "fan-warranty",
+      "question": "How long is the demo_fan warranty?",
+      "required_terms": ["24-month"],
+      "expected_sources": ["demo_fan#warranty"],
+      "forbidden_terms": ["12-month"],
+      "expect_abstention": false
+    },
+    {
+      "id": "fan-start",
+      "question": "What should I check if the demo_fan will not start?",
+      "required_terms": ["plug", "outlet", "control dial"],
+      "expected_sources": ["demo_fan#troubleshooting"],
+      "forbidden_terms": ["open the housing yourself"],
+      "expect_abstention": false
+    },
+    {
+      "id": "fan-water",
+      "question": "Can I immerse the demo_fan in water to clean it?",
+      "required_terms": ["Never immerse"],
+      "expected_sources": ["demo_fan#safety"],
+      "forbidden_terms": ["yes, immerse"],
+      "expect_abstention": false
+    },
+    {
+      "id": "mixer-runtime",
+      "question": "How long may I run the demo_mixer continuously?",
+      "required_terms": ["4 minutes", "10 minutes"],
+      "expected_sources": ["demo_mixer#using-the-mixer"],
+      "forbidden_terms": ["unlimited"],
+      "expect_abstention": false
+    },
+    {
+      "id": "mixer-cleaning",
+      "question": "Is the demo_mixer motor body dishwasher-safe?",
+      "required_terms": ["not dishwasher-safe"],
+      "expected_sources": ["demo_mixer#cleaning"],
+      "forbidden_terms": ["dishwasher-safe and may be immersed"],
+      "expect_abstention": false
+    },
+    {
+      "id": "unknown-product",
+      "question": "What is the filter replacement schedule for the demo_toaster?",
+      "required_terms": ["couldn't find"],
+      "expected_sources": [],
+      "forbidden_terms": ["every 6 months"],
+      "expect_abstention": true
+    }
+  ]
+}

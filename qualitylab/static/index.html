@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI QualityLab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">EDUCATIONAL PROJECT</p>
+      <h1>AI QualityLab</h1>
+      <p>Inspect grounded answers and run reproducible checks against fictional appliance manuals.</p>
+    </div>
+    <span class="badge">Local-first</span>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="ask-heading">
+      <h2 id="ask-heading">Ask the manuals</h2>
+      <p class="hint">Try: “How long is the demo_fan warranty?”</p>
+      <form id="ask-form">
+        <label for="question">Question</label>
+        <textarea id="question" rows="3" required>How long is the demo_fan warranty?</textarea>
+        <div class="row">
+          <div>
+            <label for="answer-mode">Answer mode</label>
+            <select id="answer-mode">
+              <option value="demo">Deterministic demo — no LLM</option>
+              <option value="llm">Real LLM — optional, may cost money</option>
+            </select>
+          </div>
+          <button type="submit">Ask</button>
+        </div>
+      </form>
+      <div id="answer-status" class="status" role="status">No question submitted yet.</div>
+      <article id="answer-card" class="result hidden" aria-live="polite"></article>
+    </section>
+
+    <section class="panel" aria-labelledby="eval-heading">
+      <div class="section-title">
+        <div>
+          <h2 id="eval-heading">Evaluation lab</h2>
+          <p class="hint">Dataset v1 uses transparent term, source, and abstention rules.</p>
+        </div>
+        <button id="run-evaluation" type="button">Run deterministic checks</button>
+      </div>
+      <p class="warning">Real LLM evaluations are available only through the API with mode <code>llm</code>. They may incur provider charges and are never run automatically.</p>
+      <div id="evaluation-status" class="status" role="status">No evaluation has been run in this browser session.</div>
+      <div id="evaluation-result" class="hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="history-heading">
+      <h2 id="history-heading">Recorded runs</h2>
+      <div id="run-history" class="status">Loading run history…</div>
+    </section>
+  </main>
+  <footer>All products and manuals in this project are fictional.</footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+
